@@ -1,0 +1,187 @@
+/* style.css */
+:root {
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+  --secondary-color: #ec4899;
+  --dark-color: #0f172a;
+  --light-bg: #f8fafc;
+  --text-main: #334155;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --success: #10b981;
+  --warning: #f59e0b;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--light-bg);
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,0.06) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,0.04) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,0.04) 0, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Navbar */
+.navbar-custom {
+  background: var(--dark-color);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 1rem 0;
+}
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff !important;
+}
+.nav-link {
+  font-weight: 500;
+  color: rgba(255,255,255,0.7) !important;
+  transition: all 0.3s ease;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem !important;
+}
+.nav-link:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,0.1);
+}
+.nav-link.active {
+  color: #fff !important;
+  background: var(--primary-color) !important;
+}
+
+/* Cards */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.01);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+}
+.card-header-styled {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: white;
+  font-weight: 600;
+  border-bottom: none;
+  padding: 1.25rem 1.5rem;
+}
+
+/* Tables */
+.table-responsive {
+  border-radius: 0.75rem;
+}
+.table-custom {
+  margin-bottom: 0;
+  background: transparent;
+}
+.table-custom thead {
+  background-color: var(--dark-color);
+  color: #fff;
+}
+.table-custom th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  padding: 1rem;
+  border: none;
+}
+.table-custom td {
+  vertical-align: middle;
+  padding: 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.table-custom tbody tr {
+  transition: background-color 0.2s ease;
+}
+.table-custom tbody tr:hover {
+  background-color: rgba(79, 70, 229, 0.04);
+}
+
+/* Medals */
+.medal {
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-block;
+}
+.medal-1 { color: #f59e0b; filter: drop-shadow(0 2px 4px rgba(245,158,11,0.4)); } /* Gold */
+.medal-2 { color: #94a3b8; filter: drop-shadow(0 2px 4px rgba(148,163,184,0.4)); } /* Silver */
+.medal-3 { color: #b45309; filter: drop-shadow(0 2px 4px rgba(180,83,9,0.4)); } /* Bronze */
+
+/* Tabs */
+.nav-pills-custom .nav-link {
+  color: var(--text-main);
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  margin-right: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.nav-pills-custom .nav-link.active {
+  background: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+}
+
+/* Badges */
+.badge-custom {
+  padding: 0.5em 0.8em;
+  font-weight: 600;
+  border-radius: 0.5rem;
+}
+
+/* Form Controls */
+.form-control, .form-select {
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+.btn-primary {
+  background: var(--primary-color);
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+.footer-custom {
+  background: #fff;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
